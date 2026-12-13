@@ -8,7 +8,7 @@ use \App\Models\Note;
 //use \App\Api\Controllers\TagsController;
 
 Route::post('/login', [AuthController::class, 'login'])->name('api.login');
-Route::post('/users',[UserController::class, 'create'],)->name('api.users.create');
+Route::post('/user',[UserController::class, 'create'],)->name('api.user.create');
 
 // Routes protégées par un token
 Route::middleware(['auth:sanctum'])->group(function () {
@@ -25,4 +25,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::delete('/notes/{note}', [NoteController::class, 'delete'])
         ->name('api.notes.delete')
         ->can('delete', 'note');
+
+    Route::get('/user', [UserController::class, 'show'])->name('api.user.show');
+    Route::put('/user', [UserController::class, 'profile'])->name('api.user.profile');
 });
