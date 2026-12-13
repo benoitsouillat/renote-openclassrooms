@@ -21,15 +21,38 @@ class NoteController extends Controller {
         return response()->json($notes);
     }
 
+    public function details(Note $note): JsonResponse {
+        return response()->json($note);
+    }
+
     public function create(Request $request): JsonResponse {
         $validator = Validator::make($request->all(), [
-            'title' => 'required',
-            'tags' => 'integer|min:1',
+            'text' => ['required', 'string'],
+            'tag_id' => ['required', 'integer', 'exists:tags,id'],
         ]);
 
+        if ($validator->fails()) {
+            return response()->json([
+                'message' => 'Données invalides.',
+                'errors'  => $validator->errors(),
+            ], 422);
+        }
+
+        $data = $validator->validated();
         $user = $request->user();
 
-        $note = new Note();
+        $note = new Note(
+            [
+                'user_id' => $user->id,
+                'text' => $data['text'],
+                'tag_id' => $data['tag_id'],
+            ]
+        );
+        $note->save();
+        return response()->json([
+            'message' => 'Note ajoutée',
+            'note' => $note,
+        ], 201);
 
     }
 }
