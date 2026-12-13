@@ -55,4 +55,33 @@ class NoteController extends Controller {
         ], 201);
 
     }
+
+    public function update(Request $request, Note $note): JsonResponse {
+        $validator = Validator::make($request->all(), [
+            'text' => ['required', 'string'],
+            'tag_id' => ['required', 'integer', 'exists:tags,id'],
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'message' => "Données invalides",
+                'errors'  => $validator->errors()
+            ], 422);
+        }
+
+        $data = $validator->validated();
+        $note->update($data);
+
+        return response()->json([
+            'message' => "Votre note a bien été modifiée",
+            'note' => $note,
+        ], 200);
+    }
+
+    public function delete(Note $note): JsonResponse {
+        $note->delete();
+        return response()->json([
+            'message' => "Votre note a bien été supprimée",
+        ], 204);
+    }
 }

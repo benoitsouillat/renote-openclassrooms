@@ -19,4 +19,10 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('/notes', [NoteController::class, 'create'])
         ->name('api.notes.create')
         ->can('create', Note::class);
+    Route::put('/notes/{note}', [NoteController::class, 'update'])
+        ->name('api.notes.update')
+        ->can('update', 'note');
+    Route::delete('/notes/{note}', [NoteController::class, 'delete'])
+        ->name('api.notes.delete')
+        ->can('delete', 'note');
 });

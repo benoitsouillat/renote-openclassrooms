@@ -39,7 +39,8 @@ class NotePolicy
      */
     public function update(User $user, Note $note): bool
     {
-        return false;
+        // Réservé au propriétaire de la note
+        return($note->user()->is($user));
     }
 
     /**
@@ -47,7 +48,8 @@ class NotePolicy
      */
     public function delete(User $user, Note $note): bool
     {
-        return false;
+        // Réservé au propriétaire de la note
+        return($note->user()->is($user));
     }
 
     /**
