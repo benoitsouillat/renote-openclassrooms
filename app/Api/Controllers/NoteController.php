@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Note;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Validator;
 
 class NoteController extends Controller {
@@ -78,10 +79,8 @@ class NoteController extends Controller {
         ], 200);
     }
 
-    public function delete(Note $note): JsonResponse {
+    public function delete(Note $note): Response {
         $note->delete();
-        return response()->json([
-            'message' => "Votre note a bien été supprimée",
-        ], 204);
+        return response()->noContent();
     }
 }
